@@ -1,0 +1,38 @@
+@layer ds.components {
+  .ds-spinner {
+    display: inline-block;
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    border: 2px solid;
+    border-block-start-color: transparent;
+    border-radius: var(--ds-radius-full);
+    vertical-align: middle;
+    animation: ds-spin 800ms linear infinite;
+
+    // Still signals activity, without rotation.
+    @media (prefers-reduced-motion: reduce) {
+      animation: ds-pulse 2s ease-in-out infinite;
+    }
+  }
+
+  .ds-spinner--sm {
+    font-size: var(--ds-text-sm);
+  }
+
+  .ds-spinner--lg {
+    font-size: var(--ds-text-2xl);
+  }
+
+  @keyframes ds-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes ds-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+}

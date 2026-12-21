@@ -1,19 +1,20 @@
 # Moonwalk
 
-A framework-agnostic design system written in SCSS.
+A framework-agnostic design system written in SCSS, with optional Svelte components.
 
 ## Develop
 
 ```sh
 npm install
 npm run storybook        # explore and develop components on http://localhost:6006
-npm run build            # full and minified CSS in dist/
-npm run dev              # rebuild dist/ on change, for use in another project
+npm run build            # CSS and Svelte components in dist/
+npm run dev              # rebuild the CSS in dist/ on change, for use in another project
 npm run build:storybook  # static Storybook in storybook-static/, ready to host
-npm run lint
+npm run lint             # SCSS
+npm run check            # Svelte and TypeScript
 ```
 
-Storybook has controls for every component, HTML to copy, a light/dark switch in the toolbar, and accessibility results in the Accessibility tab. It reads the SCSS directly, so changes show up on save.
+Storybook has controls for every component, Svelte code (Code tab) and plain HTML (HTML tab) to copy, a light/dark switch in the toolbar, and accessibility results in the Accessibility tab. It reads the SCSS directly, so changes show up on save.
 
 ## Use
 
@@ -24,7 +25,7 @@ Storybook has controls for every component, HTML to copy, a light/dark switch in
 <button class="ds-button ds-button--primary">Save</button>
 ```
 
-**SvelteKit**: run `npm install <path-to-this-folder>`, then in `+layout.svelte`:
+**Svelte and SvelteKit**: run `npm install <path-to-this-folder>`, then load the stylesheet once in `+layout.svelte`:
 
 ```svelte
 <script>
@@ -35,7 +36,26 @@ Storybook has controls for every component, HTML to copy, a light/dark switch in
 {@render children()}
 ```
 
-The SCSS tools need `sass` in the consuming project, and `vitePreprocess()` (from `@sveltejs/vite-plugin-svelte`) set as `preprocess` in the Svelte config:
+Use the components anywhere:
+
+```svelte
+<script>
+  import { Button, Card, Input } from 'moonwalk/svelte';
+  let name = $state('');
+</script>
+
+<Card title="Profile">
+  <Input label="Name" bind:value={name} hint="As shown on your profile." />
+
+  {#snippet footer()}
+    <Button variant="primary" onclick={() => save(name)}>Save</Button>
+  {/snippet}
+</Card>
+```
+
+The components need Svelte 5.29 or later and include types. Attributes and events that are not props, such as `onclick` or `data-*`, go to the main element.
+
+The SCSS tools need `sass` in the consuming project, and `vitePreprocess()` (from `@sveltejs/vite-plugin-svelte`) as the `preprocess` option. In SvelteKit, pass it to `sveltekit()` in the Vite config, or in `svelte.config.js` in versions that still use that file:
 
 ```svelte
 <style lang="scss">

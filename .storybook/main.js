@@ -1,8 +1,9 @@
-/** @type {import('@storybook/html-vite').StorybookConfig} */
-export default {
-  framework: '@storybook/html-vite',
-  stories: ['../stories/**/*.stories.js'],
+import { defineMain } from '@storybook/svelte-vite/node';
+
+export default defineMain({
+  framework: '@storybook/svelte-vite',
+  stories: ['../stories/**/*.stories.svelte'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   storySorts: [{ order: ['Foundations', ['Colors', 'Typography'], 'Layout', 'Components'] }],
   core: { disableTelemetry: true },
-};
+});

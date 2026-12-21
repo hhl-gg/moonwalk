@@ -33,6 +33,11 @@
   background-color: var(--ds-color-surface);
 }
 
+.docs-tile--plain {
+  border: 0;
+  border-radius: var(--ds-radius-lg);
+}
+
 .docs-box {
   padding: var(--ds-space-3);
   border-radius: var(--ds-radius-sm);

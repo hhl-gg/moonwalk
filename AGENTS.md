@@ -4,9 +4,9 @@ Instructions for coding agents working in this repository.
 
 ## Project
 
-Moonwalk is a framework-agnostic design system written in SCSS. It must work equally well in plain HTML (one compiled stylesheet) and in frameworks such as Svelte/SvelteKit (compiled CSS plus importable SCSS tools).
+Moonwalk is a framework-agnostic design system written in SCSS. It must work equally well in plain HTML (one compiled stylesheet) and in frameworks such as Svelte/SvelteKit (Svelte components, compiled CSS and importable SCSS tools).
 
-**Status:** tokens, themes, tools, base, layout, Storybook and these components exist: badge, button, callout, card, eyebrow, field, input. Keep this file in step with the implementation.
+**Status:** see the component roadmap. Keep this file in step with the implementation.
 
 ## Visual direction
 
@@ -38,9 +38,10 @@ src/
 ├── components/  # one partial per component
 ├── utilities/   # small set of helpers, e.g. visually-hidden
 └── index.scss   # entry point; declares the layer order
-dist/            # compiled CSS, full and minified; generated, never edit by hand
+dist/            # compiled CSS and packaged Svelte components; generated, never edit by hand
+svelte/          # Svelte 5 components that render the ds- classes; index.ts exports them
 .storybook/      # Storybook configuration and its own styles
-stories/         # one story file per component, plus foundations and layout
+stories/         # one .stories.svelte file per component, plus foundations and layout
 ```
 
 Each folder has an `_index.scss` that forwards its partials.
@@ -80,10 +81,22 @@ Each folder has an `_index.scss` that forwards its partials.
 - Meet WCAG 2.2 AA contrast in both themes.
 - Respect `prefers-reduced-motion`.
 
+### Svelte components
+- Svelte 5 with runes and `<script lang="ts">`. No `<style>` blocks: all styling lives in `src/`, so plain HTML gets the same result.
+- Take MUI's API as a reference for props and events, but use our names: `variant`, `size` (`sm`, `md`, `lg`), `tone`, `hint`, `error`, `startIcon`, `endIcon`.
+- Use snippets for content. Text props that may need markup accept `string | Snippet` and render through `internal/Content.svelte`.
+- Use native event attributes (`onclick`, `onchange`). Custom callbacks are lowercase too, such as `onclose`.
+- State the parent may control is `$bindable()` without a fallback value, so binding to `undefined` works. Bind the main element to `ref`.
+- Spread remaining attributes onto the main element and merge `class` with an array.
+- Generate ids with `$props.id()`, and touch the DOM only in effects, attachments or handlers, so server rendering works.
+- Describe props with JSDoc; Storybook turns them into docs and controls.
+
 ### Stories
-- Use CSF 3 (`export default { ... }`). Storybook's HTML renderer does not support CSF 4 yet.
-- Stories return HTML strings using only `ds-` classes, so the code shown can be copied. Escape control values with `text()` from `stories/helpers.js`.
-- Token pages read custom properties from the loaded stylesheet through `stories/tokens.js`. Never list token values by hand.
+- Write stories in `.stories.svelte` files with `preview.meta()` from `.storybook/preview.js`. Do not install `@storybook/addon-svelte-csf`; Storybook 11 includes it.
+- A story with controls uses a `template` snippet. A story with fixed content needs `asChild`, or Storybook wraps it in the documented component.
+- Cover behavior with `play` functions: events, keyboard, focus and ARIA state.
+- Token pages read custom properties from the loaded stylesheet through `stories/docs/tokens.js`. Never list token values by hand.
+- The HTML panel shows the rendered markup for people who do not use Svelte. It comes from `.storybook/manager.js` and `format-html.js`.
 - Classes used only by Storybook start with `docs-` and live in `.storybook/preview.css`.
 - Set the sidebar order with `storySorts` in `.storybook/main.js`.
 
@@ -94,14 +107,16 @@ Ship both compiled CSS and SCSS source through `exports` in `package.json`:
 - `moonwalk/css`: the compiled stylesheet
 - `moonwalk/css/min`: the minified stylesheet
 - `moonwalk/tools`: SCSS mixins and functions
+- `moonwalk/svelte`: Svelte components with types; `svelte` is an optional peer dependency
 
-Class names, custom properties, mixins and export paths are public API. Do not rename or remove them without flagging it as a breaking change.
+Class names, custom properties, mixins, export paths and component props are public API. Do not rename or remove them without flagging it as a breaking change.
 
 ## Tooling
 
 - Use npm.
+- TypeScript stays on 6.x: `@sveltejs/package` and Storybook's prop docs do not support 7 yet.
 - Compiler: `sass` 1.x. Do not upgrade to 2.x until Vite supports it; Vite 8 requires 1.x.
-- Component explorer: Storybook with `@storybook/html-vite`, `addon-docs` and `addon-a11y`. Telemetry is off.
+- Component explorer: Storybook with `@storybook/svelte-vite`, `addon-docs` and `addon-a11y`. Telemetry is off.
 - Also installed: `postcss` with `autoprefixer`, and `stylelint` with `stylelint-config-standard-scss`.
 - Do not add Style Dictionary, Changesets or visual regression tooling unless asked.
 
@@ -111,13 +126,14 @@ Commands:
 - `npm run build`: write full and minified CSS to `dist/`; also runs on `npm install`
 - `npm run storybook`: develop on http://localhost:6006
 - `npm run build:storybook`: write a static Storybook to `storybook-static/`
+- `npm run check`: type-check the Svelte components and stories
 - `npm run lint`: run stylelint
 
 ## Component roadmap
 
 Build in phase order, and only when asked. Move a component to "Done" when its styles and stories are finished.
 
-**Done:** badge, button, callout, card, eyebrow, field, input. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
+**Done:** badge, button, callout, card, eyebrow, field, icon button, input, spinner. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
 
 **Phase 1: forms**
 
@@ -138,7 +154,7 @@ Build in phase order, and only when asked. Move a component to "Done" when its s
 | Table | `<table>` |
 | Avatar | `<img>`, or initials |
 | Accordion | `<details>` |
-| Progress and spinner | `<progress>`, and CSS for the spinner |
+| Progress | `<progress>` |
 | Skeleton | CSS only |
 
 **Phase 3: navigation and overlays**
@@ -148,22 +164,23 @@ Build in phase order, and only when asked. Move a component to "Done" when its s
 | Breadcrumbs | `<nav>` and `<ol>` |
 | Pagination | `<nav>` and links |
 | App bar | `<header>` |
-| Tabs | Links; in-page panels need JS from the consumer |
+| Tabs | Links; in-page panels need JS |
 | Dialog | `<dialog>`, including its backdrop |
 | Drawer | `<dialog>` styled as a side panel |
-| Menu and popover | `popover` attribute; full keyboard support needs JS from the consumer |
-| Tooltip | CSS for simple cases; dismissing with Esc needs JS from the consumer |
+| Menu and popover | `popover` attribute; full keyboard support needs JS |
+| Tooltip | CSS for simple cases; dismissing with Esc needs JS |
 
 **Later, when a project needs it:** slider, number field, toggle button, removable chip, toast, stepper, timeline, notification dot, table of contents, icon guidelines.
 
 **Out of scope:** autocomplete, transfer list, data grid, date pickers, charts, tree view and menubar need substantial JS; use a dedicated library styled with our tokens. Also skip floating action button, speed dial, bottom navigation, rating, image list and masonry.
 
-This package ships CSS only. Where a component needs JS, document the expected markup and ARIA attributes in its story, and do not add scripts to `src/`.
+`src/` ships CSS only. Where a component needs JS, its Svelte version provides it. Plain HTML users copy the markup from the HTML panel and add the behavior themselves.
 
 ## Adding a component
 
 1. Create `src/components/_<name>.scss` and forward it from `src/components/_index.scss`.
 2. Cover the relevant states: hover, focus-visible, active, disabled, invalid.
-3. Add `stories/components/<name>.stories.js` with a Playground story and every variant and state.
-4. Run lint and build, then check the stories in light and dark, including the Accessibility tab.
-5. Update the status line at the top and the component roadmap.
+3. Create `svelte/<Name>.svelte` and export it from `svelte/index.ts`.
+4. Add `stories/components/<Name>.stories.svelte` with a Playground story, every variant and state, and `play` functions for behavior.
+5. Run lint, check and build, then check the stories in light and dark, including the Interactions and Accessibility tabs.
+6. Update the component roadmap.

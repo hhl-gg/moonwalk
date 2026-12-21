@@ -1,8 +1,13 @@
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
+import { definePreview } from '@storybook/svelte-vite';
+import { addons } from 'storybook/preview-api';
 import '../src/index.scss';
+import { formatHtml } from './format-html.js';
 import './preview.css';
 
-/** @type {import('@storybook/html-vite').Preview} */
-export default {
+export default definePreview({
+  addons: [addonDocs(), addonA11y()],
   tags: ['autodocs'],
   globalTypes: {
     theme: {
@@ -21,10 +26,17 @@ export default {
   },
   initialGlobals: { theme: 'system' },
   decorators: [
-    (story, { globals }) => {
+    (story, { globals, id, viewMode, canvasElement }) => {
       const root = document.documentElement;
       if (globals.theme === 'system') delete root.dataset.theme;
       else root.dataset.theme = globals.theme;
+
+      // Feed the HTML panel. Portals and state changes are left out on purpose.
+      if (viewMode === 'story') {
+        setTimeout(() => {
+          addons.getChannel().emit('moonwalk/html', { id, html: formatHtml(canvasElement) });
+        }, 100);
+      }
       return story();
     },
   ],
@@ -38,4 +50,4 @@ export default {
       config: { rules: [{ id: 'target-size', enabled: true }] },
     },
   },
-};
+});

@@ -43,4 +43,9 @@
   .ds-callout__action {
     margin-block-start: var(--ds-space-2);
   }
+
+  .ds-callout__close {
+    margin-block: calc(-1 * var(--ds-space-1));
+    margin-inline-end: calc(-1 * var(--ds-space-1));
+  }
 }

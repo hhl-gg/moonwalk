@@ -77,4 +77,15 @@
     min-height: var(--ds-size-control-lg);
     padding-inline: var(--ds-space-5);
   }
+
+  .ds-button--block {
+    width: 100%;
+  }
+
+  // Square button for a single icon. It needs an aria-label.
+  .ds-button--icon {
+    flex: none;
+    padding: 0;
+    aspect-ratio: 1;
+  }
 }
