@@ -1,4 +1,4 @@
-# Design system
+# Moonwalk
 
 A framework-agnostic design system written in SCSS.
 
@@ -20,7 +20,7 @@ Storybook has controls for every component, HTML to copy, a light/dark switch in
 **Plain HTML**
 
 ```html
-<link rel="stylesheet" href="design-system.min.css" />
+<link rel="stylesheet" href="moonwalk.min.css" />
 <button class="ds-button ds-button--primary">Save</button>
 ```
 
@@ -28,7 +28,7 @@ Storybook has controls for every component, HTML to copy, a light/dark switch in
 
 ```svelte
 <script>
-  import 'design-system/css';
+  import 'moonwalk/css';
   let { children } = $props();
 </script>
 
@@ -39,7 +39,7 @@ The SCSS tools need `sass` in the consuming project, and `vitePreprocess()` (fro
 
 ```svelte
 <style lang="scss">
-  @use 'design-system/tools' as ds;
+  @use 'moonwalk/tools' as ds;
 
   .hero {
     @include ds.bp(md) {

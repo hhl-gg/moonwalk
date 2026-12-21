@@ -28,7 +28,7 @@ export const Text = {
 export const CodeAndKeys = {
   render: () => `<div class="ds-stack">
   <p>Run <code>npm run build</code>, or press <kbd>Ctrl</kbd> + <kbd>N</kbd>.</p>
-  <pre tabindex="0"><code>@use 'design-system/tools' as ds;</code></pre>
+  <pre tabindex="0"><code>@use 'moonwalk/tools' as ds;</code></pre>
 </div>`,
 };
 

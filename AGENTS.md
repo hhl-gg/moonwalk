@@ -4,7 +4,7 @@ Instructions for coding agents working in this repository.
 
 ## Project
 
-A framework-agnostic design system written in SCSS. It must work equally well in plain HTML (one compiled stylesheet) and in frameworks such as Svelte/SvelteKit (compiled CSS plus importable SCSS tools).
+Moonwalk is a framework-agnostic design system written in SCSS. It must work equally well in plain HTML (one compiled stylesheet) and in frameworks such as Svelte/SvelteKit (compiled CSS plus importable SCSS tools).
 
 **Status:** tokens, themes, tools, base, layout, Storybook and these components exist: badge, button, callout, card, eyebrow, field, input. Keep this file in step with the implementation.
 
@@ -91,9 +91,9 @@ Each folder has an `_index.scss` that forwards its partials.
 
 Ship both compiled CSS and SCSS source through `exports` in `package.json`:
 
-- `<package>/css`: the compiled stylesheet
-- `<package>/css/min`: the minified stylesheet
-- `<package>/tools`: SCSS mixins and functions
+- `moonwalk/css`: the compiled stylesheet
+- `moonwalk/css/min`: the minified stylesheet
+- `moonwalk/tools`: SCSS mixins and functions
 
 Class names, custom properties, mixins and export paths are public API. Do not rename or remove them without flagging it as a breaking change.
 

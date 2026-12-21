@@ -1,5 +1,5 @@
 {
-  "name": "design-system",
+  "name": "moonwalk",
   "version": "0.1.0",
   "private": true,
   "description": "Framework-agnostic SCSS design system",
@@ -9,19 +9,19 @@
     "src"
   ],
   "exports": {
-    "./css": "./dist/design-system.css",
-    "./css/min": "./dist/design-system.min.css",
+    "./css": "./dist/moonwalk.css",
+    "./css/min": "./dist/moonwalk.min.css",
     "./tools": {
       "sass": "./src/tools/_index.scss"
     },
     "./package.json": "./package.json"
   },
   "scripts": {
-    "dev": "sass --watch src/index.scss:dist/design-system.css",
+    "dev": "sass --watch src/index.scss:dist/moonwalk.css",
     "build": "npm run build:full && npm run build:min && npm run build:prefix",
-    "build:full": "sass --no-source-map src/index.scss:dist/design-system.css",
-    "build:min": "sass --no-source-map --style=compressed src/index.scss:dist/design-system.min.css",
-    "build:prefix": "postcss dist/design-system.css dist/design-system.min.css --replace --no-map",
+    "build:full": "sass --no-source-map src/index.scss:dist/moonwalk.css",
+    "build:min": "sass --no-source-map --style=compressed src/index.scss:dist/moonwalk.min.css",
+    "build:prefix": "postcss dist/moonwalk.css dist/moonwalk.min.css --replace --no-map",
     "lint": "stylelint \"src/**/*.scss\" \".storybook/*.css\"",
     "prepare": "npm run build",
     "storybook": "storybook dev -p 6006",
