@@ -1,0 +1,7 @@
+@use '../tools';
+
+@layer ds.utilities {
+  .ds-visually-hidden {
+    @include tools.visually-hidden;
+  }
+}

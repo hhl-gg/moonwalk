@@ -1,0 +1,40 @@
+@use '../tools/custom-properties' as *;
+
+$families: (
+  sans: (system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif),
+  mono: (ui-monospace, 'SF Mono', menlo, consolas, 'Liberation Mono', monospace),
+);
+$sizes: (
+  xs: 0.75rem,
+  sm: 0.875rem,
+  md: 1rem,
+  lg: 1.25rem,
+  xl: 1.625rem,
+  2xl: 2rem,
+  3xl: clamp(2.125rem, 1.5rem + 2vw, 2.625rem),
+);
+$weights: (
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+);
+$line-heights: (
+  tight: 1.2,
+  normal: 1.5,
+);
+$letter-spacings: (
+  tighter: -0.035em,
+  tight: -0.02em,
+  wide: 0.06em,
+);
+
+@layer ds.tokens {
+  :root {
+    @include custom-properties(font, $families);
+    @include custom-properties(text, $sizes);
+    @include custom-properties(weight, $weights);
+    @include custom-properties(leading, $line-heights);
+    @include custom-properties(tracking, $letter-spacings);
+  }
+}

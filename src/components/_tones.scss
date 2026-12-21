@@ -1,0 +1,3 @@
+// Internal: status tones shared by badge, callout and card.
+// Each one has a `--ds-color-<tone>-surface` and a `--ds-color-<tone>-text`.
+$tones: info, success, warning, danger;

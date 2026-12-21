@@ -1,0 +1,5 @@
+// Public API, available to consumers as `design-system/tools`.
+// Nothing forwarded here may emit CSS when loaded.
+@forward 'breakpoint';
+@forward 'focus-ring';
+@forward 'visually-hidden';

@@ -1,0 +1,128 @@
+# AGENTS.md
+
+Instructions for coding agents working in this repository.
+
+## Project
+
+A framework-agnostic design system written in SCSS. It must work equally well in plain HTML (one compiled stylesheet) and in frameworks such as Svelte/SvelteKit (compiled CSS plus importable SCSS tools).
+
+**Status:** tokens, themes, tools, base, layout, Storybook and these components exist: badge, button, callout, card, eyebrow, field, input. Keep this file in step with the implementation.
+
+## Visual direction
+
+Minimal and content-first, inspired by Notion's product design but not a copy: do not use its logo, illustrations, font or exact palette.
+
+- White page, warm grays, near-black primary action. Use `accent` (blue) only for focus, selection and link hover.
+- Group with hairline borders or `surface-muted`. Keep shadows for floating content.
+- Use color to carry meaning, through the status tones: info, success, warning, danger. Never rely on color alone.
+- Text has three levels: `text`, `text-secondary`, `text-muted`.
+- `border` is a decorative hairline. Form controls use `border-strong`, which meets 3:1 contrast.
+
+## Core principle
+
+CSS custom properties hold the values; SCSS is the authoring tool.
+
+- Anything a consumer may theme or override at runtime is a custom property.
+- Use SCSS for maps, loops, mixins, functions and splitting code into modules.
+- Breakpoints are the exception: they live in an SCSS map, because custom properties do not work in media queries.
+
+## Structure
+
+```
+src/
+├── tokens/      # raw values: color, space, type, radius, shadow, motion, z-index, breakpoints
+├── themes/      # semantic properties mapped to tokens, light and dark
+├── tools/       # mixins and functions; must emit no CSS when loaded
+├── base/        # reset, typography, element defaults
+├── layout/      # container, stack, cluster, grid, shell
+├── components/  # one partial per component
+├── utilities/   # small set of helpers, e.g. visually-hidden
+└── index.scss   # entry point; declares the layer order
+dist/            # compiled CSS, full and minified; generated, never edit by hand
+.storybook/      # Storybook configuration and its own styles
+stories/         # one story file per component, plus foundations and layout
+```
+
+Each folder has an `_index.scss` that forwards its partials.
+
+## Rules
+
+### Sass
+- Use `@use` and `@forward`. Never use `@import`.
+- Use namespaced built-in modules (`map.get`, `math.div`), not the deprecated global functions.
+- Keep nesting shallow: states, modifiers and media queries only.
+
+### Naming
+- Prefix every class and custom property with `ds-`.
+- Classes follow BEM: `.ds-button`, `.ds-button__icon`, `.ds-button--primary`.
+- Custom properties follow `--ds-<category>-<name>`: `--ds-space-4`, `--ds-color-surface`.
+
+### Cascade
+- All emitted CSS goes in a cascade layer, in this order:
+  `@layer ds.tokens, ds.themes, ds.base, ds.layout, ds.components, ds.utilities;`
+- Style with single-class selectors. No IDs, and no `!important` outside utilities.
+- Element selectors belong only in `base/`.
+
+### Tokens and themes
+- Components use semantic color properties (`--ds-color-text`), never raw palette tokens or literal colors.
+- Use tokens for spacing, type, radius, shadow and motion. Add a token only when no existing one fits.
+- Raw colors are `--ds-palette-*` and only `themes/` may use them.
+- Every semantic color needs a light and a dark value. Add it as a pair in `src/themes/_color.scss`, which emits `light-dark()`.
+- `data-theme="light|dark"` forces a theme on `<html>` or any element. Keep the semantic colors declared on both `:root` and `[data-theme]`; Vite's CSS minifier breaks nested themes otherwise.
+
+### Portability
+- No framework-specific code or selectors in `src/`.
+- Components must work from HTML and classes alone. Framework wrappers, if added, stay thin and live outside `src/`.
+
+### Accessibility
+- Style native elements and states: `:disabled`, `:focus-visible`, `[aria-expanded]`, `[aria-invalid]`, `<dialog>`.
+- Never remove a focus outline without a visible replacement.
+- Meet WCAG 2.2 AA contrast in both themes.
+- Respect `prefers-reduced-motion`.
+
+### Stories
+- Use CSF 3 (`export default { ... }`). Storybook's HTML renderer does not support CSF 4 yet.
+- Stories return HTML strings using only `ds-` classes, so the code shown can be copied. Escape control values with `text()` from `stories/helpers.js`.
+- Token pages read custom properties from the loaded stylesheet through `stories/tokens.js`. Never list token values by hand.
+- Classes used only by Storybook start with `docs-` and live in `.storybook/preview.css`.
+- Set the sidebar order with `storySorts` in `.storybook/main.js`.
+
+## Package interface
+
+Ship both compiled CSS and SCSS source through `exports` in `package.json`:
+
+- `<package>/css`: the compiled stylesheet
+- `<package>/css/min`: the minified stylesheet
+- `<package>/tools`: SCSS mixins and functions
+
+Class names, custom properties, mixins and export paths are public API. Do not rename or remove them without flagging it as a breaking change.
+
+## Tooling
+
+- Use npm.
+- Compiler: `sass` 1.x. Do not upgrade to 2.x until Vite supports it; Vite 8 requires 1.x.
+- Component explorer: Storybook with `@storybook/html-vite`, `addon-docs` and `addon-a11y`. Telemetry is off.
+- Also installed: `postcss` with `autoprefixer`, and `stylelint` with `stylelint-config-standard-scss`.
+- Do not add Style Dictionary, Changesets or visual regression tooling unless asked.
+
+Commands:
+
+- `npm run dev`: compile in watch mode, without vendor prefixes
+- `npm run build`: write full and minified CSS to `dist/`; also runs on `npm install`
+- `npm run storybook`: develop on http://localhost:6006
+- `npm run build:storybook`: write a static Storybook to `storybook-static/`
+- `npm run lint`: run stylelint
+
+## Build order
+
+1. Done: tokens, themes, tools and base.
+2. Done: button, input, field and card, with their stories. These test whether the tokens hold up.
+3. Done: layout, badge, callout and eyebrow.
+4. When a real project needs them: list row, breadcrumb, navigation, pagination, menu, table of contents.
+
+## Adding a component
+
+1. Create `src/components/_<name>.scss` and forward it from `src/components/_index.scss`.
+2. Cover the relevant states: hover, focus-visible, active, disabled, invalid.
+3. Add `stories/components/<name>.stories.js` with a Playground story and every variant and state.
+4. Run lint and build, then check the stories in light and dark, including the Accessibility tab.

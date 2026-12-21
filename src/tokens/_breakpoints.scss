@@ -1,0 +1,8 @@
+// Sass only: custom properties do not work in media queries.
+// This file is loaded by the public tools, so it must not emit CSS.
+$breakpoints: (
+  sm: 40rem,
+  md: 48rem,
+  lg: 64rem,
+  xl: 80rem,
+);

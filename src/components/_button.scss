@@ -1,0 +1,80 @@
+@use '../tools';
+
+@layer ds.components {
+  // Secondary is the default look; modifiers only change the custom properties.
+  .ds-button {
+    --ds-button-bg: var(--ds-color-surface);
+    --ds-button-bg-hover: var(--ds-color-surface-hover);
+    --ds-button-bg-active: var(--ds-color-surface-active);
+    --ds-button-color: var(--ds-color-text);
+    --ds-button-border: var(--ds-color-border);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-2);
+    min-height: var(--ds-size-control-md);
+    padding: var(--ds-space-1) var(--ds-space-3);
+    border: 1px solid var(--ds-button-border);
+    border-radius: var(--ds-radius-md);
+    background-color: var(--ds-button-bg);
+    color: var(--ds-button-color);
+    font-weight: var(--ds-weight-medium);
+    line-height: var(--ds-leading-tight);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+    user-select: none;
+
+    @include tools.focus-ring;
+
+    // Set the color again so that link styles do not apply to <a class="ds-button">.
+    &:hover {
+      background-color: var(--ds-button-bg-hover);
+      color: var(--ds-button-color);
+    }
+
+    &:active {
+      background-color: var(--ds-button-bg-active);
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      background-color: var(--ds-button-bg);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ds-button--primary {
+    --ds-button-bg: var(--ds-color-primary);
+    --ds-button-bg-hover: var(--ds-color-primary-hover);
+    --ds-button-bg-active: var(--ds-color-primary-active);
+    --ds-button-color: var(--ds-color-on-primary);
+    --ds-button-border: transparent;
+  }
+
+  .ds-button--danger {
+    --ds-button-bg: var(--ds-color-danger);
+    --ds-button-bg-hover: var(--ds-color-danger-hover);
+    --ds-button-bg-active: var(--ds-color-danger-active);
+    --ds-button-color: var(--ds-color-on-danger);
+    --ds-button-border: transparent;
+  }
+
+  .ds-button--ghost {
+    --ds-button-bg: transparent;
+    --ds-button-border: transparent;
+  }
+
+  .ds-button--sm {
+    min-height: var(--ds-size-control-sm);
+    padding-inline: var(--ds-space-2);
+    font-size: var(--ds-text-sm);
+  }
+
+  .ds-button--lg {
+    min-height: var(--ds-size-control-lg);
+    padding-inline: var(--ds-space-5);
+  }
+}

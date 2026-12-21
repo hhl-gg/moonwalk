@@ -1,0 +1,16 @@
+@use '../tools/custom-properties' as *;
+
+$size: (
+  control-sm: 1.75rem,
+  control-md: 2.25rem,
+  control-lg: 2.75rem,
+  sidebar: 16rem,
+  prose: 50rem,
+  page: 78rem,
+);
+
+@layer ds.tokens {
+  :root {
+    @include custom-properties(size, $size);
+  }
+}

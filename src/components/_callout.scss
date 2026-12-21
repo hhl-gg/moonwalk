@@ -1,0 +1,46 @@
+@use 'tones' as *;
+
+@layer ds.components {
+  .ds-callout {
+    --ds-callout-bg: var(--ds-color-surface-muted);
+    --ds-callout-icon: var(--ds-color-text-secondary);
+
+    display: flex;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-4);
+    border-radius: var(--ds-radius-lg);
+    background-color: var(--ds-callout-bg);
+    color: var(--ds-color-text);
+    font-size: var(--ds-text-sm);
+  }
+
+  @each $tone in $tones {
+    .ds-callout--#{$tone} {
+      --ds-callout-bg: var(--ds-color-#{$tone}-surface);
+      --ds-callout-icon: var(--ds-color-#{$tone}-text);
+    }
+  }
+
+  .ds-callout__icon {
+    flex: none;
+    width: var(--ds-space-5);
+    height: var(--ds-space-5);
+    color: var(--ds-callout-icon);
+  }
+
+  .ds-callout__body {
+    display: grid;
+    flex: 1;
+    gap: var(--ds-space-1);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .ds-callout__title {
+    font-weight: var(--ds-weight-semibold);
+  }
+
+  .ds-callout__action {
+    margin-block-start: var(--ds-space-2);
+  }
+}

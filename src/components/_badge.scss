@@ -1,0 +1,26 @@
+@use 'tones' as *;
+
+@layer ds.components {
+  .ds-badge {
+    --ds-badge-bg: var(--ds-color-surface-muted);
+    --ds-badge-color: var(--ds-color-text-secondary);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    padding: 0.125rem var(--ds-space-2);
+    border-radius: var(--ds-radius-sm);
+    background-color: var(--ds-badge-bg);
+    color: var(--ds-badge-color);
+    font-size: var(--ds-text-xs);
+    font-weight: var(--ds-weight-medium);
+    white-space: nowrap;
+  }
+
+  @each $tone in $tones {
+    .ds-badge--#{$tone} {
+      --ds-badge-bg: var(--ds-color-#{$tone}-surface);
+      --ds-badge-color: var(--ds-color-#{$tone}-text);
+    }
+  }
+}

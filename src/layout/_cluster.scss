@@ -1,0 +1,15 @@
+// Horizontal group that wraps, such as buttons or badges.
+@layer ds.layout {
+  .ds-cluster {
+    --ds-cluster-gap: var(--ds-space-2);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-cluster-gap);
+  }
+
+  .ds-cluster--between {
+    justify-content: space-between;
+  }
+}

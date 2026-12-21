@@ -1,0 +1,16 @@
+// Centers content at page width, or at a comfortable reading width.
+@layer ds.layout {
+  .ds-container {
+    --ds-container-width: var(--ds-size-page);
+
+    // The gutter is added on top, so the width is the width of the content.
+    width: 100%;
+    max-width: calc(var(--ds-container-width) + 2 * var(--ds-space-6));
+    margin-inline: auto;
+    padding-inline: var(--ds-space-6);
+  }
+
+  .ds-container--prose {
+    --ds-container-width: var(--ds-size-prose);
+  }
+}

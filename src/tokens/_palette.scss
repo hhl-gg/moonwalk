@@ -1,0 +1,64 @@
+// Raw colors. Only themes may use these; components use `--ds-color-*`.
+@use '../tools/custom-properties' as *;
+
+$blue: (
+  50: #eef5fd,
+  300: #a3cbf7,
+  400: #6aa9f0,
+  600: #2166c2,
+  700: #1b529c,
+  950: #15263a,
+);
+$gray: (
+  0: #fff,
+  50: #faf9f7,
+  100: #f5f4f1,
+  200: #e9e7e3,
+  300: #d8d5cf,
+  400: #a8a39b,
+  500: #857f76,
+  600: #6b665f,
+  700: #4a4641,
+  800: #2e2b28,
+  900: #1f1d1b,
+  950: #151412,
+);
+$red: (
+  50: #fdf0ee,
+  200: #f9cdc7,
+  300: #f5aaa0,
+  400: #f0796b,
+  600: #c8321f,
+  700: #a52616,
+  800: #841d10,
+  950: #381a16,
+);
+$green: (
+  50: #edf7ef,
+  300: #9bd8aa,
+  700: #1f6b36,
+  950: #14291a,
+);
+$yellow: (
+  50: #fdf5e1,
+  300: #ecc976,
+  700: #7d5400,
+  950: #2e2410,
+);
+
+// Translucent, so hairlines adapt to whatever is behind them.
+$alpha: (
+  black-10: rgb(0 0 0 / 10%),
+  white-14: rgb(255 255 255 / 14%),
+);
+
+@layer ds.tokens {
+  :root {
+    @include custom-properties(palette-blue, $blue);
+    @include custom-properties(palette-gray, $gray);
+    @include custom-properties(palette-red, $red);
+    @include custom-properties(palette-green, $green);
+    @include custom-properties(palette-yellow, $yellow);
+    @include custom-properties(palette-alpha, $alpha);
+  }
+}

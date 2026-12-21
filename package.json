@@ -1,0 +1,46 @@
+{
+  "name": "design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-agnostic SCSS design system",
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./css": "./dist/design-system.css",
+    "./css/min": "./dist/design-system.min.css",
+    "./tools": {
+      "sass": "./src/tools/_index.scss"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "sass --watch src/index.scss:dist/design-system.css",
+    "build": "npm run build:full && npm run build:min && npm run build:prefix",
+    "build:full": "sass --no-source-map src/index.scss:dist/design-system.css",
+    "build:min": "sass --no-source-map --style=compressed src/index.scss:dist/design-system.min.css",
+    "build:prefix": "postcss dist/design-system.css dist/design-system.min.css --replace --no-map",
+    "lint": "stylelint \"src/**/*.scss\" \".storybook/*.css\"",
+    "prepare": "npm run build",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build"
+  },
+  "browserslist": [
+    "baseline widely available"
+  ],
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/html-vite": "^11.0.7",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "sass": "^1.109.0",
+    "storybook": "^11.0.7",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,40 @@
+/* Styles for Storybook only; not part of the design system. */
+
+/* Docs pages stay light, so previews need the background of the chosen theme. */
+.docs-story {
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+}
+
+.docs-swatch {
+  height: 3.5rem;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+}
+
+.docs-row {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: var(--ds-space-4);
+  align-items: center;
+}
+
+.docs-bar {
+  height: 1rem;
+  max-width: 100%;
+  border-radius: var(--ds-radius-xs);
+  background-color: var(--ds-color-accent);
+}
+
+.docs-tile {
+  width: 7rem;
+  height: 5rem;
+  border: 1px solid var(--ds-color-border-strong);
+  background-color: var(--ds-color-surface);
+}
+
+.docs-box {
+  padding: var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-color-surface-muted);
+}

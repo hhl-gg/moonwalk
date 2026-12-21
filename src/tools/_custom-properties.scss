@@ -1,0 +1,9 @@
+// Internal: not forwarded from the public tools index.
+@use 'sass:meta';
+
+/// Emit each map entry as `--ds-<category>-<key>: <value>`.
+@mixin custom-properties($category, $map) {
+  @each $key, $value in $map {
+    --ds-#{$category}-#{$key}: #{meta.inspect($value)};
+  }
+}

@@ -1,0 +1,26 @@
+// Groups a form control with its label, hint and error message.
+@layer ds.components {
+  .ds-field {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-space-1);
+  }
+
+  .ds-field__label {
+    font-size: var(--ds-text-sm);
+    font-weight: var(--ds-weight-medium);
+  }
+
+  .ds-field__hint,
+  .ds-field__error {
+    font-size: var(--ds-text-sm);
+  }
+
+  .ds-field__hint {
+    color: var(--ds-color-text-muted);
+  }
+
+  .ds-field__error {
+    color: var(--ds-color-danger-text);
+  }
+}

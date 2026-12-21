@@ -1,0 +1,26 @@
+@use '../tools/custom-properties' as *;
+
+$durations: (
+  fast: 120ms,
+  normal: 200ms,
+  slow: 320ms,
+);
+$easings: (
+  standard: cubic-bezier(0.2, 0, 0, 1),
+);
+
+@layer ds.tokens {
+  :root {
+    @include custom-properties(duration, $durations);
+    @include custom-properties(ease, $easings);
+  }
+
+  // Anything animated with the duration tokens respects this automatically.
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      @each $name, $value in $durations {
+        --ds-duration-#{$name}: 0ms;
+      }
+    }
+  }
+}

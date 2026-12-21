@@ -1,0 +1,13 @@
+@use '../tools/custom-properties' as *;
+
+$shadow: (
+  sm: 0 1px 2px rgb(0 0 0 / 4%),
+  md: (0 1px 2px rgb(0 0 0 / 3%), 0 4px 16px rgb(0 0 0 / 5%)),
+  lg: (0 2px 6px rgb(0 0 0 / 3%), 0 16px 40px rgb(0 0 0 / 8%)),
+);
+
+@layer ds.tokens {
+  :root {
+    @include custom-properties(shadow, $shadow);
+  }
+}

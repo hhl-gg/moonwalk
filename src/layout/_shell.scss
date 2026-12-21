@@ -1,0 +1,28 @@
+@use '../tools';
+
+// Page with a sidebar; the sidebar sits on top on small screens.
+@layer ds.layout {
+  .ds-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include tools.bp(md) {
+      grid-template-columns: var(--ds-size-sidebar) minmax(0, 1fr);
+      min-height: 100svh;
+    }
+  }
+
+  .ds-shell__sidebar {
+    padding: var(--ds-space-6);
+    border-block-end: 1px solid var(--ds-color-border);
+
+    @include tools.bp(md) {
+      border-block-end: 0;
+      border-inline-end: 1px solid var(--ds-color-border);
+    }
+  }
+
+  .ds-shell__main {
+    padding-block: var(--ds-space-12);
+  }
+}

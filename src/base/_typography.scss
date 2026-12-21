@@ -1,0 +1,108 @@
+@use '../tools';
+
+@layer ds.base {
+  body {
+    color: var(--ds-color-text);
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-text-md);
+    line-height: var(--ds-leading-normal);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--ds-weight-bold);
+    line-height: var(--ds-leading-tight);
+    text-wrap: balance;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: var(--ds-tracking-tight);
+  }
+
+  h1 {
+    font-size: var(--ds-text-3xl);
+    letter-spacing: var(--ds-tracking-tighter);
+  }
+
+  h2 {
+    font-size: var(--ds-text-2xl);
+  }
+
+  h3 {
+    font-size: var(--ds-text-xl);
+  }
+
+  h4 {
+    font-size: var(--ds-text-lg);
+    font-weight: var(--ds-weight-semibold);
+  }
+
+  h5,
+  h6 {
+    font-size: var(--ds-text-md);
+    font-weight: var(--ds-weight-semibold);
+  }
+
+  a {
+    border-radius: var(--ds-radius-xs);
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--ds-color-accent);
+    }
+
+    @include tools.focus-ring;
+  }
+
+  hr {
+    width: 100%;
+    height: 0;
+    border: 0;
+    border-block-start: 1px solid var(--ds-color-border);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--ds-font-mono);
+    font-size: 0.875em;
+  }
+
+  code,
+  kbd {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-xs);
+    background-color: var(--ds-color-surface-muted);
+    color: var(--ds-color-text);
+  }
+
+  // Keys read as labels rather than code.
+  kbd {
+    font-family: inherit;
+    font-weight: var(--ds-weight-medium);
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: var(--ds-space-4);
+    border-radius: var(--ds-radius-lg);
+    background-color: var(--ds-color-surface-muted);
+
+    code {
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: inherit;
+    }
+  }
+}

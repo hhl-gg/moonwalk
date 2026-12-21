@@ -1,0 +1,84 @@
+@use 'sass:list';
+
+// Semantic color: (light, dark), as palette token names.
+// Text on background pairs must meet WCAG 2.2 AA in both themes.
+$colors: (
+  // Surfaces
+  bg: (gray-0, gray-950),
+  surface: (gray-0, gray-900),
+  surface-muted: (gray-100, gray-800),
+  surface-hover: (gray-100, gray-800),
+  surface-active: (gray-200, gray-700),
+
+  // Text, from most to least prominent
+  text: (gray-900, gray-50),
+  text-secondary: (gray-700, gray-300),
+  text-muted: (gray-600, gray-400),
+
+  // Borders: hairlines, and a stronger one that identifies form controls
+  border: (alpha-black-10, alpha-white-14),
+  border-strong: (gray-500, gray-500),
+
+  // Main action
+  primary: (gray-900, gray-50),
+  primary-hover: (gray-800, gray-200),
+  primary-active: (gray-700, gray-300),
+  on-primary: (gray-0, gray-950),
+
+  // Focus, selection and link hover
+  accent: (blue-600, blue-400),
+  focus: (blue-600, blue-400),
+
+  // Destructive action
+  danger: (red-600, red-400),
+  danger-hover: (red-700, red-300),
+  danger-active: (red-800, red-200),
+  on-danger: (gray-0, gray-950),
+
+  // Status tints
+  info-surface: (blue-50, blue-950),
+  info-text: (blue-700, blue-300),
+  success-surface: (green-50, green-950),
+  success-text: (green-700, green-300),
+  warning-surface: (yellow-50, yellow-950),
+  warning-text: (yellow-700, yellow-300),
+  danger-surface: (red-50, red-950),
+  danger-text: (red-700, red-300),
+);
+
+@layer ds.themes {
+  // Follows the system setting unless data-theme is set.
+  :root {
+    color-scheme: light dark;
+  }
+
+  // Declared again on [data-theme] because bundlers such as Vite may compile
+  // light-dark() to a fallback that resolves where the property is declared.
+  :root,
+  [data-theme] {
+    @each $name, $pair in $colors {
+      @if list.length($pair) != 2 {
+        @error 'Color "#{$name}" needs a light and a dark value.';
+      }
+
+      $light: list.nth($pair, 1);
+      $dark: list.nth($pair, 2);
+
+      --ds-color-#{$name}: light-dark(var(--ds-palette-#{$light}), var(--ds-palette-#{$dark}));
+    }
+  }
+
+  // Works on <html> or on any section of a page.
+  [data-theme] {
+    background-color: var(--ds-color-bg);
+    color: var(--ds-color-text);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

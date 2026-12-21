@@ -1,0 +1,11 @@
+// Equal columns, as many as fit. Set --ds-grid-min to change the column width.
+@layer ds.layout {
+  .ds-grid {
+    --ds-grid-min: 16rem;
+    --ds-grid-gap: var(--ds-space-4);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--ds-grid-min), 100%), 1fr));
+    gap: var(--ds-grid-gap);
+  }
+}

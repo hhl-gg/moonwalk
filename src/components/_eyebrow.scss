@@ -1,0 +1,10 @@
+// Small label above a heading or group of content.
+@layer ds.components {
+  .ds-eyebrow {
+    color: var(--ds-color-text-muted);
+    font-size: var(--ds-text-xs);
+    font-weight: var(--ds-weight-medium);
+    letter-spacing: var(--ds-tracking-wide);
+    text-transform: uppercase;
+  }
+}

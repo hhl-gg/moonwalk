@@ -1,0 +1,46 @@
+@use 'tones' as *;
+
+@layer ds.components {
+  .ds-card {
+    --ds-card-bg: var(--ds-color-surface);
+    --ds-card-border: var(--ds-color-border);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-5);
+    border: 1px solid var(--ds-card-border);
+    border-radius: var(--ds-radius-lg);
+    background-color: var(--ds-card-bg);
+    color: var(--ds-color-text);
+  }
+
+  .ds-card--muted {
+    --ds-card-bg: var(--ds-color-surface-muted);
+    --ds-card-border: transparent;
+  }
+
+  .ds-card--raised {
+    box-shadow: var(--ds-shadow-md);
+  }
+
+  @each $tone in $tones {
+    .ds-card--#{$tone} {
+      --ds-card-bg: var(--ds-color-#{$tone}-surface);
+      --ds-card-border: transparent;
+    }
+  }
+
+  .ds-card__title {
+    font-size: var(--ds-text-md);
+    font-weight: var(--ds-weight-semibold);
+    letter-spacing: normal;
+  }
+
+  .ds-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2);
+    margin-block-start: auto;
+  }
+}
