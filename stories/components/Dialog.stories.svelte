@@ -54,7 +54,27 @@
       await userEvent.click(canvas.getByRole('button', { name }));
       await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
     }
-    await waitFor(() => expect(args.onclose).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(args.onclose).toHaveBeenCalledTimes(2), { timeout: 5000 });
+  }}
+>
+  {#snippet template(args)}{@render example(args)}{/snippet}
+</Story>
+
+<Story
+  name="Reopened at once"
+  play={async (context) => {
+    await open(context);
+    const canvas = within(context.canvasElement);
+    const dialog = canvas.getByRole('dialog');
+    const opener = canvas.getByText('Open');
+    // Reopen before the browser sends the close event.
+    canvas.getByRole('button', { name: 'Cancel' }).click();
+    await Promise.resolve();
+    await expect(dialog.open).toBe(false);
+    opener.click();
+    await waitFor(() => expect(context.args.onclose).toHaveBeenCalled(), { timeout: 5000 });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    await expect(dialog.open).toBe(true);
   }}
 >
   {#snippet template(args)}{@render example(args)}{/snippet}

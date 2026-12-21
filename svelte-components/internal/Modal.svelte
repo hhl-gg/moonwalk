@@ -68,7 +68,8 @@
   }}
   onclose={(event) => {
     if (event.target !== ref) return;
-    open = false;
+    // This event is late: the dialog may already be open again.
+    if (!ref?.open) open = false;
     onclose?.();
   }}
   onpointerdown={(event) => (pressedOutside = event.target === ref)}

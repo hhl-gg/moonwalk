@@ -6,30 +6,30 @@ import '../src/index.scss';
 import { formatHtml } from './format-html.js';
 import './preview.css';
 
+// Light until a story sets its theme, so a dark system never shows through.
+document.documentElement.dataset.theme = 'light';
+
 export default definePreview({
   addons: [addonDocs(), addonA11y()],
   tags: ['autodocs'],
   globalTypes: {
-    theme: {
+    colorTheme: {
       description: 'Design system theme',
       toolbar: {
         title: 'Theme',
         icon: 'mirror',
         dynamicTitle: true,
         items: [
-          { value: 'system', title: 'System theme', icon: 'browser' },
           { value: 'light', title: 'Light theme', icon: 'sun' },
           { value: 'dark', title: 'Dark theme', icon: 'moon' },
         ],
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { colorTheme: 'light' },
   decorators: [
     (story, { globals, id, viewMode, canvasElement }) => {
-      const root = document.documentElement;
-      if (globals.theme === 'system') delete root.dataset.theme;
-      else root.dataset.theme = globals.theme;
+      document.documentElement.dataset.theme = globals.colorTheme === 'dark' ? 'dark' : 'light';
 
       // Feed the HTML panel. Portals and state changes are left out on purpose.
       if (viewMode === 'story') {
