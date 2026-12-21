@@ -38,7 +38,7 @@
     "prepare": "npm run build",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build",
-    "build:svelte": "svelte-package -i svelte -o dist/svelte",
+    "build:svelte": "svelte-package -i svelte-components -o dist/svelte",
     "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
   },
   "browserslist": [

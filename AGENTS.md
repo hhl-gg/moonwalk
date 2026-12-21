@@ -39,7 +39,7 @@ src/
 ├── utilities/   # small set of helpers, e.g. visually-hidden
 └── index.scss   # entry point; declares the layer order
 dist/            # compiled CSS and packaged Svelte components; generated, never edit by hand
-svelte/          # Svelte 5 components that render the ds- classes; index.ts exports them
+svelte-components/  # Svelte 5 components that render the ds- classes; index.ts exports them
 .storybook/      # Storybook configuration and its own styles
 stories/         # one .stories.svelte file per component, plus foundations and layout
 ```
@@ -83,6 +83,7 @@ Each folder has an `_index.scss` that forwards its partials.
 - Respect `prefers-reduced-motion`.
 
 ### Svelte components
+- They live in `svelte-components/`. Never name a top-level folder `svelte`: Vite then resolves the `svelte` package to it, and the Storybook dev server breaks while the static build still works.
 - Svelte 5 with runes and `<script lang="ts">`. No `<style>` blocks: all styling lives in `src/`, so plain HTML gets the same result.
 - Take MUI's API as a reference for props and events, but use our names: `variant`, `size` (`sm`, `md`, `lg`), `tone`, `hint`, `error`, `startIcon`, `endIcon`.
 - Use snippets for content. Text props that may need markup accept `string | Snippet` and render through `internal/Content.svelte`.
@@ -147,7 +148,7 @@ Build new components only when asked. Move a component to "Done" when its styles
 
 1. Create `src/components/_<name>.scss` and forward it from `src/components/_index.scss`.
 2. Cover the relevant states: hover, focus-visible, active, disabled, invalid.
-3. Create `svelte/<Name>.svelte` and export it from `svelte/index.ts`.
+3. Create `svelte-components/<Name>.svelte` and export it from `svelte-components/index.ts`.
 4. Add `stories/components/<Name>.stories.svelte` with a Playground story, every variant and state, and `play` functions for behavior.
-5. Run lint, check and build, then check the stories in light and dark, including the Interactions and Accessibility tabs.
+5. Run lint, check and build, then check the stories with `npm run storybook`, in light and dark, including the Interactions and Accessibility tabs.
 6. Update the component roadmap.

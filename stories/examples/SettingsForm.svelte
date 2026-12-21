@@ -11,7 +11,7 @@
     Stack,
     Switch,
     Textarea,
-  } from '../../svelte/index.js';
+  } from '../../svelte-components/index.js';
 
   let name = $state('');
   let role = $state<string>();

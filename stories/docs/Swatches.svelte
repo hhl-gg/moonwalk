@@ -1,5 +1,5 @@
 <script>
-  import { Grid, Stack } from '../../svelte/index.ts';
+  import { Grid, Stack } from '../../svelte-components/index.ts';
   import { tokens } from './tokens.js';
 
   let { prefix, showValue = false } = $props();

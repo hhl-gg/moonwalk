@@ -1,7 +1,7 @@
 <script module>
   import { expect, fn, userEvent, within } from 'storybook/test';
   import preview from '../../.storybook/preview.js';
-  import { Pagination } from '../../svelte/index.ts';
+  import { Pagination } from '../../svelte-components/index.ts';
   import { describe } from '../docs/meta.js';
 
   const { Story } = preview.meta({

@@ -1,6 +1,6 @@
 <script module>
   import preview from '../../.storybook/preview.js';
-  import { Eyebrow, Stack } from '../../svelte/index.ts';
+  import { Eyebrow, Stack } from '../../svelte-components/index.ts';
   import { describe, noControl } from '../docs/meta.js';
 
   const { Story } = preview.meta({

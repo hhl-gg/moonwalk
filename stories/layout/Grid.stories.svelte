@@ -1,6 +1,6 @@
 <script module>
   import preview from '../../.storybook/preview.js';
-  import { Grid } from '../../svelte/index.ts';
+  import { Grid } from '../../svelte-components/index.ts';
   import { describe } from '../docs/meta.js';
 
   const { Story } = preview.meta({

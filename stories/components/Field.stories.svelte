@@ -1,6 +1,6 @@
 <script module>
   import preview from '../../.storybook/preview.js';
-  import { Field } from '../../svelte/index.ts';
+  import { Field } from '../../svelte-components/index.ts';
   import { describe, noControl } from '../docs/meta.js';
 
   const { Story } = preview.meta({

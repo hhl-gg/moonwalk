@@ -1,8 +1,8 @@
 <script module>
   import { expect, fn, userEvent, within } from 'storybook/test';
   import preview from '../../.storybook/preview.js';
-  import { Avatar, Badge, IconButton, List, ListItem } from '../../svelte/index.ts';
-  import Icon from '../../svelte/internal/Icon.svelte';
+  import { Avatar, Badge, IconButton, List, ListItem } from '../../svelte-components/index.ts';
+  import Icon from '../../svelte-components/internal/Icon.svelte';
   import { describe, noControl } from '../docs/meta.js';
 
   const { Story } = preview.meta({

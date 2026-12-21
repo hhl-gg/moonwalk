@@ -1,7 +1,7 @@
 <script module>
   import { expect, userEvent, waitFor, within } from 'storybook/test';
   import preview from '../../.storybook/preview.js';
-  import { Accordion } from '../../svelte/index.ts';
+  import { Accordion } from '../../svelte-components/index.ts';
   import { describe, noControl } from '../docs/meta.js';
 
   const { Story } = preview.meta({

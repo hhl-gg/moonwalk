@@ -14,7 +14,7 @@
     Menu,
     MenuItem,
     Stack,
-  } from '../../svelte/index.js';
+  } from '../../svelte-components/index.js';
 </script>
 
 <AppBar sticky>

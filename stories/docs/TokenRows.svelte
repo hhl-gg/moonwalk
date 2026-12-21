@@ -1,5 +1,5 @@
 <script>
-  import { Stack } from '../../svelte/index.ts';
+  import { Stack } from '../../svelte-components/index.ts';
   import { tokens } from './tokens.js';
 
   /** `prefixes`: token categories. `preview`: snippet that receives the token name. */

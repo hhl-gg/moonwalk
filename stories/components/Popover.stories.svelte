@@ -1,7 +1,7 @@
 <script module>
   import { expect, userEvent, waitFor, within } from 'storybook/test';
   import preview from '../../.storybook/preview.js';
-  import { Button, Input, Popover, Stack } from '../../svelte/index.ts';
+  import { Button, Input, Popover, Stack } from '../../svelte-components/index.ts';
   import { describe, noControl } from '../docs/meta.js';
 
   const { Story } = preview.meta({

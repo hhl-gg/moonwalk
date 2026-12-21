@@ -1,7 +1,7 @@
 <script module>
   import { expect, within } from 'storybook/test';
   import preview from '../../.storybook/preview.js';
-  import { Progress, Stack } from '../../svelte/index.ts';
+  import { Progress, Stack } from '../../svelte-components/index.ts';
   import { describe } from '../docs/meta.js';
 
   const { Story } = preview.meta({

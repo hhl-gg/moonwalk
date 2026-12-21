@@ -1,7 +1,7 @@
 <script module>
   import { expect, waitFor, within } from 'storybook/test';
   import preview from '../../.storybook/preview.js';
-  import { Avatar, Cluster } from '../../svelte/index.ts';
+  import { Avatar, Cluster } from '../../svelte-components/index.ts';
   import { describe, noControl } from '../docs/meta.js';
 
   const { Story } = preview.meta({

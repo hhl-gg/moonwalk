@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true
   },
-  "include": ["svelte/**/*", "stories/**/*", ".storybook/*.js"]
+  "include": ["svelte-components/**/*", "stories/**/*", ".storybook/*.js"]
 }
