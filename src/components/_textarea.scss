@@ -1,0 +1,20 @@
+// Used together with ds-input: <textarea class="ds-input ds-textarea">
+@layer ds.components {
+  .ds-textarea {
+    display: block;
+    padding-block: var(--ds-space-2);
+    line-height: var(--ds-leading-normal);
+    resize: vertical;
+  }
+
+  // Grows with its content. Browsers without support keep the number of rows.
+  .ds-textarea--auto {
+    max-height: 20lh;
+    field-sizing: content;
+    resize: none;
+
+    @supports not (field-sizing: content) {
+      resize: vertical;
+    }
+  }
+}

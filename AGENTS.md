@@ -133,18 +133,7 @@ Commands:
 
 Build in phase order, and only when asked. Move a component to "Done" when its styles and stories are finished.
 
-**Done:** badge, button, callout, card, eyebrow, field, icon button, input, spinner. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
-
-**Phase 1: forms**
-
-| Component | Built on |
-|---|---|
-| Textarea | `<textarea>`, with `field-sizing: content` as an enhancement |
-| Select | `<select>` |
-| Checkbox | `<input type="checkbox">` |
-| Radio group | `<fieldset>` and `<input type="radio">` |
-| Switch | `<input type="checkbox" role="switch">` |
-| Button group | `.ds-button` |
+**Done:** badge, button, button group, callout, card, checkbox, eyebrow, field, icon button, input, radio group, select, spinner, switch, textarea. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
 
 **Phase 2: content and feedback**
 

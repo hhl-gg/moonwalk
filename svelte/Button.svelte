@@ -31,9 +31,9 @@
   const group = getContext<ButtonGroupContext | undefined>(buttonGroupKey);
 
   let {
-    variant = group?.variant ?? 'secondary',
-    size = group?.size ?? 'md',
-    disabled = group?.disabled ?? false,
+    variant: ownVariant,
+    size: ownSize,
+    disabled: ownDisabled,
     loading = false,
     fullWidth = false,
     href,
@@ -46,6 +46,10 @@
     ...rest
   }: Props = $props();
 
+  // Derived rather than defaults, so changes to the group reach the button.
+  const variant = $derived(ownVariant ?? group?.variant ?? 'secondary');
+  const size = $derived(ownSize ?? group?.size ?? 'md');
+  const disabled = $derived(ownDisabled ?? group?.disabled ?? false);
   const inactive = $derived(disabled || loading);
 </script>
 

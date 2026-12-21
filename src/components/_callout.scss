@@ -45,6 +45,7 @@
   }
 
   .ds-callout__close {
+    align-self: flex-start;
     margin-block: calc(-1 * var(--ds-space-1));
     margin-inline-end: calc(-1 * var(--ds-space-1));
   }

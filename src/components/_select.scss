@@ -1,0 +1,33 @@
+// Used together with ds-input: <select class="ds-input ds-select">
+@layer ds.components {
+  .ds-select {
+    padding-inline-end: var(--ds-space-8);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--ds-color-text-muted) 50%),
+      linear-gradient(-45deg, transparent 50%, var(--ds-color-text-muted) 50%);
+    background-position:
+      right 1rem center,
+      right 0.6875rem center;
+    background-repeat: no-repeat;
+    background-size: 0.3125rem 0.3125rem;
+    appearance: none;
+    cursor: pointer;
+
+    &:dir(rtl) {
+      background-position:
+        left 0.6875rem center,
+        left 1rem center;
+    }
+
+    // The list is drawn by the browser and needs its own colors.
+    option {
+      background-color: var(--ds-color-surface);
+      color: var(--ds-color-text);
+    }
+
+    @media (forced-colors: active) {
+      background-image: none;
+      appearance: auto;
+    }
+  }
+}

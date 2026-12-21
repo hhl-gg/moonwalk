@@ -1,0 +1,134 @@
+@use '../tools';
+
+// Checkbox, radio and switch, with the label and hint next to them.
+@layer ds.components {
+  .ds-choice {
+    display: flex;
+    gap: var(--ds-space-2);
+    align-items: flex-start;
+  }
+
+  .ds-choice__text {
+    display: grid;
+    gap: var(--ds-space-1);
+    min-width: 0;
+  }
+
+  .ds-choice__label {
+    cursor: pointer;
+
+    .ds-choice:has(:disabled) & {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ds-checkbox,
+  .ds-radio,
+  .ds-switch {
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-block: calc((1lh - 1.25rem) / 2);
+    border: 1px solid var(--ds-color-border-strong);
+    background-color: var(--ds-color-surface);
+    appearance: none;
+    cursor: pointer;
+    transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+
+    @include tools.focus-ring;
+
+    &::before {
+      background-color: var(--ds-color-surface);
+      content: '';
+    }
+
+    &:hover {
+      border-color: var(--ds-color-text-muted);
+    }
+
+    &:checked,
+    &:indeterminate {
+      border-color: var(--ds-color-accent);
+      background-color: var(--ds-color-accent);
+    }
+
+    &:user-invalid,
+    &[aria-invalid='true'],
+    [aria-invalid='true'] & {
+      border-color: var(--ds-color-danger);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    // Custom drawing disappears in high contrast mode, so use the native control.
+    @media (forced-colors: active) {
+      appearance: auto;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  .ds-checkbox {
+    border-radius: var(--ds-radius-xs);
+
+    &:checked::before {
+      width: 0.75rem;
+      height: 0.75rem;
+      clip-path: polygon(14% 47%, 4% 58%, 38% 90%, 97% 21%, 85% 11%, 37% 68%);
+    }
+
+    &:indeterminate::before {
+      width: 0.625rem;
+      height: 0.125rem;
+      clip-path: none;
+    }
+  }
+
+  .ds-radio {
+    border-radius: var(--ds-radius-full);
+
+    // A group without a selection is indeterminate; keep it looking empty.
+    &:indeterminate {
+      border-color: var(--ds-color-border-strong);
+      background-color: var(--ds-color-surface);
+    }
+
+    &:checked::before {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--ds-radius-full);
+    }
+  }
+
+  .ds-switch {
+    place-content: center start;
+    width: 2.25rem;
+    padding-inline: 0.1875rem;
+    border-radius: var(--ds-radius-full);
+
+    &::before {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: var(--ds-radius-full);
+      background-color: var(--ds-color-border-strong);
+      transition: translate var(--ds-duration-fast) var(--ds-ease-standard);
+    }
+
+    &:checked::before {
+      background-color: var(--ds-color-surface);
+      translate: 1rem;
+    }
+
+    &:dir(rtl):checked::before {
+      translate: -1rem;
+    }
+  }
+}

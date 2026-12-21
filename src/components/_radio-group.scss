@@ -1,0 +1,29 @@
+@layer ds.components {
+  .ds-radio-group {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .ds-radio-group__label {
+    margin-block-end: var(--ds-space-2);
+    padding: 0;
+    font-size: var(--ds-text-sm);
+    font-weight: var(--ds-weight-medium);
+  }
+
+  .ds-radio-group__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-2);
+  }
+
+  .ds-radio-group--row .ds-radio-group__items {
+    flex-flow: row wrap;
+    gap: var(--ds-space-2) var(--ds-space-5);
+  }
+
+  .ds-radio-group__note {
+    margin-block-start: var(--ds-space-2);
+  }
+}

@@ -6,11 +6,18 @@
   "type": "module",
   "files": [
     "dist",
-    "src"
+    "src",
+    "css.d.ts"
   ],
   "exports": {
-    "./css": "./dist/moonwalk.css",
-    "./css/min": "./dist/moonwalk.min.css",
+    "./css": {
+      "types": "./css.d.ts",
+      "default": "./dist/moonwalk.css"
+    },
+    "./css/min": {
+      "types": "./css.d.ts",
+      "default": "./dist/moonwalk.min.css"
+    },
     "./tools": {
       "sass": "./src/tools/_index.scss"
     },

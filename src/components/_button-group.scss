@@ -1,0 +1,53 @@
+// Joins buttons into one control.
+@layer ds.components {
+  .ds-button-group {
+    display: inline-flex;
+
+    > .ds-button:not(:first-child) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+      border-inline-start-color: color-mix(in srgb, currentcolor 20%, transparent);
+    }
+
+    > .ds-button:not(:last-child) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+      border-inline-end-width: 0;
+    }
+
+    // Keep the focus ring above the neighboring button.
+    > .ds-button:focus-visible {
+      z-index: 1;
+    }
+  }
+
+  .ds-button-group--vertical {
+    flex-direction: column;
+
+    > .ds-button:not(:first-child) {
+      border-start-end-radius: 0;
+      border-end-start-radius: var(--ds-radius-md);
+      border-block-start-color: color-mix(in srgb, currentcolor 20%, transparent);
+      border-inline-start-color: var(--ds-button-border);
+    }
+
+    > .ds-button:not(:last-child) {
+      border-start-end-radius: var(--ds-radius-md);
+      border-end-start-radius: 0;
+      border-inline-end-width: 1px;
+      border-block-end-width: 0;
+    }
+
+    > .ds-button:not(:first-child, :last-child) {
+      border-radius: 0;
+    }
+  }
+
+  .ds-button-group--block {
+    display: flex;
+
+    > .ds-button {
+      flex: 1;
+    }
+  }
+}
