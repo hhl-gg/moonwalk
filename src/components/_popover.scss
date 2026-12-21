@@ -1,0 +1,52 @@
+// <div class="ds-popover" popover>. To place it next to its button, give the button an
+// anchor-name and the popover the same position-anchor. Browsers without anchor
+// positioning show it in the center of the screen.
+@layer ds.components {
+  .ds-popover {
+    overflow: auto;
+    max-width: min(24rem, 100vw - 2 * var(--ds-space-2));
+    padding: var(--ds-space-4);
+    border: 1px solid var(--ds-color-border);
+    border-radius: var(--ds-radius-lg);
+    background-color: var(--ds-color-surface);
+    box-shadow: var(--ds-shadow-lg);
+    color: var(--ds-color-text);
+    opacity: 0;
+    transition:
+      opacity var(--ds-duration-fast) var(--ds-ease-standard),
+      overlay var(--ds-duration-fast) allow-discrete,
+      display var(--ds-duration-fast) allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    @supports (position-area: block-end) {
+      inset: auto;
+      margin: var(--ds-space-1) 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+
+  @supports (position-area: block-end) {
+    .ds-popover--bottom-end {
+      position-area: block-end span-inline-start;
+    }
+
+    .ds-popover--top-start {
+      position-area: block-start span-inline-end;
+    }
+
+    .ds-popover--top-end {
+      position-area: block-start span-inline-start;
+    }
+  }
+}

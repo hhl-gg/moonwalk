@@ -1,0 +1,25 @@
+// Placeholder while content loads. Set width and height to match the content.
+@layer ds.components {
+  .ds-skeleton {
+    display: block;
+    border-radius: var(--ds-radius-md);
+    background-color: var(--ds-color-surface-active);
+    animation: ds-pulse 2s ease-in-out infinite;
+  }
+
+  .ds-skeleton--text {
+    height: 0.7em;
+    margin-block: 0.4em;
+    border-radius: var(--ds-radius-xs);
+  }
+
+  .ds-skeleton--circle {
+    flex: none;
+    border-radius: var(--ds-radius-full);
+    aspect-ratio: 1;
+  }
+
+  .ds-skeleton--still {
+    animation: none;
+  }
+}

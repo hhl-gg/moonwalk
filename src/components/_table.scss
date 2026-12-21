@@ -1,0 +1,66 @@
+@use '../tools';
+
+@layer ds.components {
+  // Scrolls sideways when the table does not fit.
+  .ds-table-container {
+    overflow: auto;
+    border-radius: var(--ds-radius-xs);
+
+    @include tools.focus-ring;
+  }
+
+  .ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--ds-text-sm);
+
+    caption {
+      padding-block-end: var(--ds-space-2);
+      font-weight: var(--ds-weight-medium);
+      text-align: start;
+    }
+
+    th,
+    td {
+      padding: var(--ds-space-3);
+      border-block-end: 1px solid var(--ds-color-border);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: var(--ds-weight-medium);
+    }
+
+    thead th {
+      color: var(--ds-color-text-secondary);
+      white-space: nowrap;
+    }
+  }
+
+  .ds-table--compact {
+    th,
+    td {
+      padding-block: var(--ds-space-2);
+    }
+  }
+
+  .ds-table--hoverable tbody tr:hover {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  // Needs a maximum height on the container.
+  .ds-table--sticky thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--ds-color-bg);
+  }
+
+  .ds-table__number {
+    font-variant-numeric: tabular-nums;
+
+    .ds-table & {
+      text-align: end;
+    }
+  }
+}

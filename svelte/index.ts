@@ -1,3 +1,5 @@
+export { default as Accordion } from './Accordion.svelte';
+export { default as Avatar } from './Avatar.svelte';
 export { default as Badge } from './Badge.svelte';
 export { default as ButtonGroup } from './ButtonGroup.svelte';
 export { default as Button } from './Button.svelte';
@@ -11,13 +13,18 @@ export { default as Field } from './Field.svelte';
 export { default as Grid } from './Grid.svelte';
 export { default as IconButton } from './IconButton.svelte';
 export { default as Input } from './Input.svelte';
+export { default as ListItem } from './ListItem.svelte';
+export { default as List } from './List.svelte';
+export { default as Progress } from './Progress.svelte';
 export { default as RadioGroup } from './RadioGroup.svelte';
 export { default as Radio } from './Radio.svelte';
 export { default as Select } from './Select.svelte';
 export { default as Shell } from './Shell.svelte';
+export { default as Skeleton } from './Skeleton.svelte';
 export { default as Spinner } from './Spinner.svelte';
 export { default as Stack } from './Stack.svelte';
 export { default as Switch } from './Switch.svelte';
+export { default as Table } from './Table.svelte';
 export { default as Textarea } from './Textarea.svelte';
 
 export type * from './types.js';

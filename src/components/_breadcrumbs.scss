@@ -1,0 +1,43 @@
+@layer ds.components {
+  .ds-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-1);
+    padding: 0;
+    color: var(--ds-color-text-muted);
+    font-size: var(--ds-text-sm);
+    list-style: none;
+  }
+
+  .ds-breadcrumbs__item {
+    display: flex;
+    gap: var(--ds-space-1);
+    align-items: center;
+
+    // The empty text after the slash keeps screen readers from announcing it.
+    &:not(:first-child)::before {
+      content: '/' / '';
+    }
+  }
+
+  .ds-breadcrumbs__link {
+    display: inline-block;
+    padding: 0.125rem var(--ds-space-1);
+    border: 0;
+    background: none;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--ds-color-text);
+      text-decoration: underline;
+    }
+
+    &[aria-current] {
+      color: var(--ds-color-text);
+      cursor: default;
+      text-decoration: none;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+@layer ds.components {
+  .ds-avatar {
+    --ds-avatar-size: var(--ds-size-control-md);
+
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    width: var(--ds-avatar-size);
+    height: var(--ds-avatar-size);
+    border-radius: var(--ds-radius-full);
+
+    // Translucent, so it stands out on selected rows too.
+    background-color: color-mix(in srgb, currentcolor 12%, transparent);
+    color: var(--ds-color-text);
+    font-size: calc(var(--ds-avatar-size) * 0.4);
+    font-weight: var(--ds-weight-medium);
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .ds-avatar--sm {
+    --ds-avatar-size: var(--ds-size-control-sm);
+  }
+
+  .ds-avatar--lg {
+    --ds-avatar-size: var(--ds-size-control-lg);
+  }
+
+  .ds-avatar--rounded {
+    border-radius: var(--ds-radius-md);
+  }
+
+  .ds-avatar__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

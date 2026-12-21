@@ -1,0 +1,69 @@
+// Wraps the element it describes and shows on hover and keyboard focus.
+// It is not in the top layer, so a scrolling container can cut it off.
+@layer ds.components {
+  .ds-tooltip {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .ds-tooltip__bubble {
+    --ds-tooltip-gap: var(--ds-space-2);
+
+    position: absolute;
+    z-index: var(--ds-z-dropdown);
+    inset-block-end: calc(100% + var(--ds-tooltip-gap));
+    left: 50%;
+    visibility: hidden;
+    width: max-content;
+    max-width: 16rem;
+    padding: var(--ds-space-1) var(--ds-space-2);
+    border-radius: var(--ds-radius-sm);
+    background-color: var(--ds-color-primary);
+    color: var(--ds-color-on-primary);
+    font-size: var(--ds-text-xs);
+    font-weight: var(--ds-weight-medium);
+    opacity: 0;
+    transition:
+      opacity var(--ds-duration-fast) var(--ds-ease-standard),
+      visibility var(--ds-duration-fast);
+    translate: -50% 0;
+
+    // Bridges the gap, so the pointer can move onto the tooltip.
+    &::before {
+      position: absolute;
+      inset: calc(-1 * var(--ds-tooltip-gap));
+      z-index: -1;
+      content: '';
+    }
+
+    .ds-tooltip:hover > &,
+    .ds-tooltip:has(:focus-visible) > & {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 300ms;
+    }
+
+    .ds-tooltip--dismissed > & {
+      display: none;
+    }
+  }
+
+  .ds-tooltip--bottom > .ds-tooltip__bubble {
+    inset-block: calc(100% + var(--ds-tooltip-gap)) auto;
+  }
+
+  .ds-tooltip--start > .ds-tooltip__bubble,
+  .ds-tooltip--end > .ds-tooltip__bubble {
+    inset-block: 50% auto;
+    left: auto;
+    translate: 0 -50%;
+  }
+
+  .ds-tooltip--start > .ds-tooltip__bubble {
+    inset-inline-end: calc(100% + var(--ds-tooltip-gap));
+  }
+
+  .ds-tooltip--end > .ds-tooltip__bubble {
+    inset-inline-start: calc(100% + var(--ds-tooltip-gap));
+  }
+}

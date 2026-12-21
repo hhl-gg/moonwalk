@@ -1,0 +1,86 @@
+@use '../tools';
+
+@layer ds.components {
+  .ds-list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-list__item {
+    display: flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+
+    .ds-list--divided > &:not(:last-child) {
+      border-block-end: 1px solid var(--ds-color-border);
+    }
+  }
+
+  // A <div>, or an <a> or <button> when the whole row is clickable.
+  .ds-list__row {
+    display: flex;
+    flex: 1;
+    gap: var(--ds-space-3);
+    align-items: center;
+    min-width: 0;
+    padding: var(--ds-space-3) var(--ds-space-2);
+    border: 0;
+    border-radius: var(--ds-radius-md);
+    background: none;
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+
+    @include tools.focus-ring($offset: -2px);
+
+    &:is(a, button) {
+      cursor: pointer;
+      transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+    }
+
+    &:is(a, button):hover {
+      background-color: var(--ds-color-surface-hover);
+      color: inherit;
+    }
+
+    &:is(a, button):active {
+      background-color: var(--ds-color-surface-active);
+    }
+
+    &[aria-current],
+    &[aria-pressed='true'] {
+      background-color: var(--ds-color-surface-active);
+    }
+
+    &:disabled {
+      background: none;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ds-list__media {
+    flex: none;
+  }
+
+  .ds-list__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ds-list__title {
+    font-weight: var(--ds-weight-medium);
+  }
+
+  .ds-list__description {
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-text-sm);
+  }
+
+  .ds-list__meta {
+    flex: none;
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-text-sm);
+  }
+}

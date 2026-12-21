@@ -1,0 +1,47 @@
+@use '../tools';
+
+// <details class="ds-accordion">. Give several the same name to allow one open at a time.
+@layer ds.components {
+  .ds-accordion {
+    border-block-end: 1px solid var(--ds-color-border);
+  }
+
+  .ds-accordion__summary {
+    display: flex;
+    gap: var(--ds-space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--ds-space-3);
+    border-radius: var(--ds-radius-xs);
+    font-weight: var(--ds-weight-medium);
+    list-style: none;
+    cursor: pointer;
+
+    @include tools.focus-ring;
+
+    // Older Safari versions
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ds-accordion__icon {
+    flex: none;
+    color: var(--ds-color-text-muted);
+    transition: rotate var(--ds-duration-fast) var(--ds-ease-standard);
+
+    [open] > .ds-accordion__summary > & {
+      rotate: 180deg;
+    }
+  }
+
+  .ds-accordion__content {
+    padding-block-end: var(--ds-space-4);
+    color: var(--ds-color-text-secondary);
+  }
+}

@@ -1,0 +1,150 @@
+// <dialog class="ds-dialog">, opened with showModal().
+// Drawer uses the same parts with the ds-drawer class.
+@layer ds.components {
+  .ds-dialog,
+  .ds-drawer {
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--ds-color-border);
+    background-color: var(--ds-color-surface);
+    box-shadow: var(--ds-shadow-lg);
+    color: var(--ds-color-text);
+    opacity: 0;
+    transition:
+      opacity var(--ds-duration-normal) var(--ds-ease-standard),
+      translate var(--ds-duration-normal) var(--ds-ease-standard),
+      overlay var(--ds-duration-normal) allow-discrete,
+      display var(--ds-duration-normal) allow-discrete;
+
+    &::backdrop {
+      background-color: transparent;
+      transition:
+        background-color var(--ds-duration-normal) var(--ds-ease-standard),
+        overlay var(--ds-duration-normal) allow-discrete,
+        display var(--ds-duration-normal) allow-discrete;
+    }
+
+    &[open] {
+      opacity: 1;
+      translate: 0;
+
+      &::backdrop {
+        background-color: var(--ds-color-backdrop);
+      }
+
+      @starting-style {
+        opacity: 0;
+        translate: var(--ds-dialog-offset);
+
+        &::backdrop {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  .ds-dialog {
+    --ds-dialog-width: 32rem;
+    --ds-dialog-offset: 0 0.5rem;
+
+    width: min(var(--ds-dialog-width), 100% - 2 * var(--ds-space-4));
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--ds-space-4));
+    margin: auto;
+    border-radius: var(--ds-radius-lg);
+    translate: var(--ds-dialog-offset);
+  }
+
+  .ds-dialog--sm {
+    --ds-dialog-width: 24rem;
+  }
+
+  .ds-dialog--lg {
+    --ds-dialog-width: 48rem;
+  }
+
+  .ds-drawer {
+    --ds-dialog-width: 22rem;
+    --ds-dialog-offset: 100% 0;
+
+    width: min(var(--ds-dialog-width), 100% - var(--ds-space-12));
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin-block: 0;
+    margin-inline: auto 0;
+    border-block-width: 0;
+    border-inline-end-width: 0;
+    translate: var(--ds-dialog-offset);
+
+    &:dir(rtl) {
+      --ds-dialog-offset: -100% 0;
+    }
+  }
+
+  .ds-drawer--start {
+    --ds-dialog-offset: -100% 0;
+
+    margin-inline: 0 auto;
+    border-inline-width: 0 1px;
+
+    &:dir(rtl) {
+      --ds-dialog-offset: 100% 0;
+    }
+  }
+
+  // Fills the dialog, so a click on the dialog itself is a click on the backdrop.
+  .ds-dialog__panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: inherit;
+  }
+
+  .ds-dialog__header {
+    display: flex;
+    gap: var(--ds-space-3);
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--ds-space-5) var(--ds-space-5) 0;
+  }
+
+  .ds-dialog__title {
+    font-size: var(--ds-text-lg);
+    font-weight: var(--ds-weight-semibold);
+    letter-spacing: normal;
+  }
+
+  .ds-dialog__close {
+    margin-block-start: calc(-1 * var(--ds-space-1));
+    margin-inline-end: calc(-1 * var(--ds-space-1));
+  }
+
+  .ds-dialog__body {
+    flex: 1;
+    overflow: auto;
+    padding: var(--ds-space-3) var(--ds-space-5) var(--ds-space-5);
+  }
+
+  .ds-dialog__description {
+    color: var(--ds-color-text-secondary);
+
+    &:not(:last-child) {
+      margin-block-end: var(--ds-space-4);
+    }
+  }
+
+  .ds-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2);
+    justify-content: flex-end;
+    padding: var(--ds-space-4) var(--ds-space-5);
+    border-block-start: 1px solid var(--ds-color-border);
+  }
+
+  // Keep the page behind it from scrolling.
+  :root:has(.ds-dialog[open], .ds-drawer[open]) {
+    overflow: hidden;
+  }
+}

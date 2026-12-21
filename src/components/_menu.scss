@@ -1,0 +1,64 @@
+// <div class="ds-popover ds-menu" popover role="menu">
+@layer ds.components {
+  .ds-menu {
+    min-width: 11rem;
+    padding: var(--ds-space-1);
+
+    hr {
+      margin-block: var(--ds-space-1);
+    }
+  }
+
+  .ds-menu__item {
+    display: flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    width: 100%;
+    min-height: var(--ds-size-control-sm);
+    padding: var(--ds-space-1) var(--ds-space-2);
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    background: none;
+    color: inherit;
+    font-size: var(--ds-text-sm);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    // The highlight shows focus here, because arrow keys move it.
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ds-color-surface-hover);
+      color: inherit;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-focus);
+      outline-offset: -2px;
+    }
+
+    &:active {
+      background-color: var(--ds-color-surface-active);
+    }
+
+    &:disabled {
+      background: none;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .ds-menu__item--danger {
+    &,
+    &:hover {
+      color: var(--ds-color-danger-text);
+    }
+  }
+
+  .ds-menu__meta {
+    margin-inline-start: auto;
+    padding-inline-start: var(--ds-space-4);
+    color: var(--ds-color-text-muted);
+    font-size: var(--ds-text-xs);
+  }
+}

@@ -1,0 +1,31 @@
+// Combined with ds-button ds-button--ghost on the links or buttons.
+@layer ds.components {
+  .ds-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-1);
+    align-items: center;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-pagination__link {
+    min-width: var(--ds-size-control-md);
+    padding-inline: var(--ds-space-1);
+    font-variant-numeric: tabular-nums;
+
+    &[aria-current] {
+      --ds-button-border: var(--ds-color-border-strong);
+    }
+
+    &.ds-button--sm {
+      min-width: var(--ds-size-control-sm);
+    }
+  }
+
+  .ds-pagination__gap {
+    min-width: var(--ds-size-control-sm);
+    color: var(--ds-color-text-muted);
+    text-align: center;
+  }
+}

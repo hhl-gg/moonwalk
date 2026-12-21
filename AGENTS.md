@@ -133,18 +133,7 @@ Commands:
 
 Build in phase order, and only when asked. Move a component to "Done" when its styles and stories are finished.
 
-**Done:** badge, button, button group, callout, card, checkbox, eyebrow, field, icon button, input, radio group, select, spinner, switch, textarea. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
-
-**Phase 2: content and feedback**
-
-| Component | Built on |
-|---|---|
-| List | `<ul>`, including a row with thumbnail, title, description and metadata |
-| Table | `<table>` |
-| Avatar | `<img>`, or initials |
-| Accordion | `<details>` |
-| Progress | `<progress>` |
-| Skeleton | CSS only |
+**Done:** accordion, avatar, badge, button, button group, callout, card, checkbox, eyebrow, field, icon button, input, list, progress, radio group, select, skeleton, spinner, switch, table, textarea. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
 
 **Phase 3: navigation and overlays**
 
