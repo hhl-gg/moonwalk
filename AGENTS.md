@@ -113,12 +113,52 @@ Commands:
 - `npm run build:storybook`: write a static Storybook to `storybook-static/`
 - `npm run lint`: run stylelint
 
-## Build order
+## Component roadmap
 
-1. Done: tokens, themes, tools and base.
-2. Done: button, input, field and card, with their stories. These test whether the tokens hold up.
-3. Done: layout, badge, callout and eyebrow.
-4. When a real project needs them: list row, breadcrumb, navigation, pagination, menu, table of contents.
+Build in phase order, and only when asked. Move a component to "Done" when its styles and stories are finished.
+
+**Done:** badge, button, callout, card, eyebrow, field, input. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
+
+**Phase 1: forms**
+
+| Component | Built on |
+|---|---|
+| Textarea | `<textarea>`, with `field-sizing: content` as an enhancement |
+| Select | `<select>` |
+| Checkbox | `<input type="checkbox">` |
+| Radio group | `<fieldset>` and `<input type="radio">` |
+| Switch | `<input type="checkbox" role="switch">` |
+| Button group | `.ds-button` |
+
+**Phase 2: content and feedback**
+
+| Component | Built on |
+|---|---|
+| List | `<ul>`, including a row with thumbnail, title, description and metadata |
+| Table | `<table>` |
+| Avatar | `<img>`, or initials |
+| Accordion | `<details>` |
+| Progress and spinner | `<progress>`, and CSS for the spinner |
+| Skeleton | CSS only |
+
+**Phase 3: navigation and overlays**
+
+| Component | Built on |
+|---|---|
+| Breadcrumbs | `<nav>` and `<ol>` |
+| Pagination | `<nav>` and links |
+| App bar | `<header>` |
+| Tabs | Links; in-page panels need JS from the consumer |
+| Dialog | `<dialog>`, including its backdrop |
+| Drawer | `<dialog>` styled as a side panel |
+| Menu and popover | `popover` attribute; full keyboard support needs JS from the consumer |
+| Tooltip | CSS for simple cases; dismissing with Esc needs JS from the consumer |
+
+**Later, when a project needs it:** slider, number field, toggle button, removable chip, toast, stepper, timeline, notification dot, table of contents, icon guidelines.
+
+**Out of scope:** autocomplete, transfer list, data grid, date pickers, charts, tree view and menubar need substantial JS; use a dedicated library styled with our tokens. Also skip floating action button, speed dial, bottom navigation, rating, image list and masonry.
+
+This package ships CSS only. Where a component needs JS, document the expected markup and ARIA attributes in its story, and do not add scripts to `src/`.
 
 ## Adding a component
 
@@ -126,3 +166,4 @@ Commands:
 2. Cover the relevant states: hover, focus-visible, active, disabled, invalid.
 3. Add `stories/components/<name>.stories.js` with a Playground story and every variant and state.
 4. Run lint and build, then check the stories in light and dark, including the Accessibility tab.
+5. Update the status line at the top and the component roadmap.
