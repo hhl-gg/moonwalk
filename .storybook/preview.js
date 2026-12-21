@@ -24,7 +24,7 @@ export default definePreview({
       },
     },
   },
-  initialGlobals: { theme: 'system' },
+  initialGlobals: { theme: 'light' },
   decorators: [
     (story, { globals, id, viewMode, canvasElement }) => {
       const root = document.documentElement;

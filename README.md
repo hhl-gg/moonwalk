@@ -14,7 +14,7 @@ npm run lint             # SCSS
 npm run check            # Svelte and TypeScript
 ```
 
-Storybook has controls for every component, Svelte code (Code tab) and plain HTML (HTML tab) to copy, a light/dark switch in the toolbar, and accessibility results in the Accessibility tab. It reads the SCSS directly, so changes show up on save.
+Storybook has controls for every component, Svelte code (Code tab) and plain HTML (HTML tab) to copy, a light/dark switch in the toolbar (light by default), and accessibility results in the Accessibility tab. It reads the SCSS directly, so changes show up on save.
 
 ## Use
 
