@@ -55,6 +55,16 @@ Use the components anywhere:
 
 The components need Svelte 5.29 or later and include types. Attributes and events that are not props, such as `onclick` or `data-*`, go to the main element.
 
+| Group | Components |
+|---|---|
+| Actions | `Button`, `IconButton`, `ButtonGroup`, `Menu`, `MenuItem` |
+| Forms | `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Radio`, `Switch`, `Field` |
+| Content | `Card`, `List`, `ListItem`, `Table`, `Avatar`, `Badge`, `Accordion`, `Eyebrow` |
+| Feedback | `Callout`, `Progress`, `Spinner`, `Skeleton`, `Tooltip` |
+| Navigation | `AppBar`, `Breadcrumbs`, `Pagination`, `Tabs` |
+| Overlays | `Dialog`, `Drawer`, `Popover` |
+| Layout | `Container`, `Stack`, `Cluster`, `Grid`, `Shell` |
+
 The SCSS tools need `sass` in the consuming project, and `vitePreprocess()` (from `@sveltejs/vite-plugin-svelte`) as the `preprocess` option. In SvelteKit, pass it to `sveltekit()` in the Vite config, or in `svelte.config.js` in versions that still use that file:
 
 ```svelte

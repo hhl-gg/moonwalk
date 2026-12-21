@@ -1,3 +1,4 @@
+// Alphabetical, except where a component builds on the styles of another.
 @forward 'accordion';
 @forward 'app-bar';
 @forward 'avatar';
@@ -13,9 +14,11 @@
 @forward 'field';
 @forward 'input';
 @forward 'list';
+
+// Before menu, which adjusts the popover styles.
+@forward 'popover';
 @forward 'menu';
 @forward 'pagination';
-@forward 'popover';
 @forward 'progress';
 @forward 'radio-group';
 @forward 'select';

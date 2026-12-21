@@ -62,7 +62,8 @@ Each folder has an `_index.scss` that forwards its partials.
 - All emitted CSS goes in a cascade layer, in this order:
   `@layer ds.tokens, ds.themes, ds.base, ds.layout, ds.components, ds.utilities;`
 - Style with single-class selectors. No IDs, and no `!important` outside utilities.
-- Element selectors belong only in `base/`.
+- Element selectors belong only in `base/`, or inside a component for content it cannot add a class to, such as table cells.
+- Order in `src/components/_index.scss` matters when a component builds on another, such as menu on popover.
 
 ### Tokens and themes
 - Components use semantic color properties (`--ds-color-text`), never raw palette tokens or literal colors.
@@ -87,6 +88,7 @@ Each folder has an `_index.scss` that forwards its partials.
 - Use snippets for content. Text props that may need markup accept `string | Snippet` and render through `internal/Content.svelte`.
 - Use native event attributes (`onclick`, `onchange`). Custom callbacks are lowercase too, such as `onclose`.
 - State the parent may control is `$bindable()` without a fallback value, so binding to `undefined` works. Bind the main element to `ref`.
+- Overlays use native `<dialog>` and `popover`, so focus, Esc and stacking come from the browser. Popovers are placed with CSS anchor positioning.
 - Spread remaining attributes onto the main element and merge `class` with an array.
 - Generate ids with `$props.id()`, and touch the DOM only in effects, attachments or handlers, so server rendering works.
 - Describe props with JSDoc; Storybook turns them into docs and controls.
@@ -131,22 +133,9 @@ Commands:
 
 ## Component roadmap
 
-Build in phase order, and only when asked. Move a component to "Done" when its styles and stories are finished.
+Build new components only when asked. Move a component to "Done" when its styles, Svelte version and stories are finished.
 
-**Done:** accordion, avatar, badge, button, button group, callout, card, checkbox, eyebrow, field, icon button, input, list, progress, radio group, select, skeleton, spinner, switch, table, textarea. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
-
-**Phase 3: navigation and overlays**
-
-| Component | Built on |
-|---|---|
-| Breadcrumbs | `<nav>` and `<ol>` |
-| Pagination | `<nav>` and links |
-| App bar | `<header>` |
-| Tabs | Links; in-page panels need JS |
-| Dialog | `<dialog>`, including its backdrop |
-| Drawer | `<dialog>` styled as a side panel |
-| Menu and popover | `popover` attribute; full keyboard support needs JS |
-| Tooltip | CSS for simple cases; dismissing with Esc needs JS |
+**Done:** accordion, app bar, avatar, badge, breadcrumbs, button, button group, callout, card, checkbox, dialog, drawer, eyebrow, field, icon button, input, list, menu, pagination, popover, progress, radio group, select, skeleton, spinner, switch, table, tabs, textarea, tooltip. Typography, links, dividers, code and keyboard keys are base styles. Layout has container, stack, cluster, grid and shell.
 
 **Later, when a project needs it:** slider, number field, toggle button, removable chip, toast, stepper, timeline, notification dot, table of contents, icon guidelines.
 

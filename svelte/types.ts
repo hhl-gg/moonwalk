@@ -19,3 +19,14 @@ export interface Option<T = string> {
   label: string;
   disabled?: boolean;
 }
+
+export type Placement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+
+/** Attributes that Popover and Menu pass to their trigger. Spread them onto a button. */
+export interface TriggerProps {
+  popovertarget: string;
+  'aria-haspopup': 'dialog' | 'menu';
+  'aria-expanded': boolean;
+  /** Connects the popup to the button; keep it when adding your own styles. */
+  style: string;
+}
